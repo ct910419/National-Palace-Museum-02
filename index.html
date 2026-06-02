@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+    
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #222222;
+        overflow: hidden;
+      }
+      model-viewer {
+        width: 100vw;
+        height: 100vh;
+      }
+      
+      /* 🌟 核心魔法：把 AR 按鈕變成全螢幕的歡迎介面 🌟 */
+      #custom-ar-button {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        /* 半透明黑色背景，加上一點毛玻璃效果 */
+        background-color: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(5px);
+        color: white;
+        border: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 9999;
+      }
+      
+      .title {
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+      }
+      
+      .subtitle {
+        font-size: 16px;
+        color: #aaaaaa;
+        animation: pulse 1.5s infinite;
+      }
+
+      /* 讓提示文字有呼吸閃爍的效果，引導點擊 */
+      @keyframes pulse {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.5; }
+      }
+    </style>
+  </head>
+  
+  <body>
+    <model-viewer 
+      src="./assets/ChineseVase01.glb" 
+      ar 
+      ar-modes="webxr scene-viewer quick-look" 
+      camera-controls 
+      shadow-intensity="1"
+      scale="0.05 0.05 0.05"
+    >
+      
+      <button slot="ar-button" id="custom-ar-button">
+        <div class="title">🏺 虛擬故宮展間</div>
+        <div class="subtitle">👉 輕觸螢幕任何一處進入 AR 👈</div>
+      </button>
+
+    </model-viewer>
+  </body>
+</html>
